@@ -1,0 +1,5 @@
+CLASS zbp_i_leaverequest DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_leaverequest.
+ENDCLASS.
+
+CLASS zbp_i_leaverequest IMPLEMENTATION.
+ENDCLASS.

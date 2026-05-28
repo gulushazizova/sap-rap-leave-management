@@ -1,0 +1,7 @@
+@EndUserText.label: 'Leave Management Service'
+define service ZLEAVE_SRV {
+  expose ZC_LEAVEREQUEST    as LeaveRequest;
+  expose ZC_APPROVALLOG     as ApprovalLog;
+  expose ZC_LEAVEATTACHMENT as LeaveAttachment;
+  expose ZI_EMPLOYEE        as Employee;
+}

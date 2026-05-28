@@ -1,0 +1,20 @@
+@Metadata.layer: #CORE
+
+annotate view ZC_APPROVALLOG with
+{
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @EndUserText.label: 'Log ID'
+  LogUuid;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @EndUserText.label: 'Action'
+  Action;
+
+  @UI.lineItem: [{ position: 30, importance: #HIGH }]
+  @EndUserText.label: 'Action By'
+  ActionBy;
+
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
+  @EndUserText.label: 'Comment'
+  comment;
+}

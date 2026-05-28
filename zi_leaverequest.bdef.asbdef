@@ -1,0 +1,130 @@
+managed implementation in class ZBP_I_LEAVEREQUEST unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_LEAVEREQUEST alias LeaveRequest
+  persistent table zleave__req
+  draft table zleave__req_d
+  etag master LastChangedAt
+  lock master
+  total etag LastChangedAt
+  authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+
+  draft determine action Prepare
+  {
+    validation validateDates;
+    validation validateLeaveBalance;
+  }
+
+  action SubmitRequest  result [1] $self;
+  action ApproveRequest result [1] $self;
+  action RejectRequest
+    parameter ZD_REJECTREASON
+    result [1] $self;
+  action CancelRequest  result [1] $self;
+
+  validation validateDates        on save { create; update; }
+  validation validateLeaveBalance on save { create; update; }
+  validation validateStatus on save { create; }
+
+  determination calculateTotalDays on modify { field StartDate, EndDate; }
+  determination setInitialStatus   on modify { create; }
+  determination setTimestamps      on modify { create; }
+
+  field ( readonly ) CreatedBy, CreatedAt,
+                     LastChangedBy, LastChangedAt,
+                     LocalLastChangedAt, TotalDays;
+  field ( mandatory ) EmpId, LeaveType, StartDate, EndDate;
+  field ( readonly, numbering : managed ) RequestUuid;
+
+  side effects
+  {
+    field StartDate affects field TotalDays;
+    field EndDate   affects field TotalDays;
+  }
+
+  association _ApprovalLog { create; with draft; }
+  association _Attachment  { create; with draft; }
+
+  mapping for zleave__req
+  {
+    RequestUuid        = request_uuid;
+    EmpId              = emp_id;
+    LeaveType          = leave_type;
+    StartDate          = start_date;
+    EndDate            = end_date;
+    TotalDays          = total_days;
+    Status             = status;
+    Reason             = reason;
+    RejectReason       = reject_reason;
+    ManagerNote        = manager_note;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LastChangedBy      = last_changed_by;
+    LastChangedAt      = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZI_APPROVALLOG alias ApprovalLog
+  persistent table zleave__log
+  draft table zleave__log_d
+  etag master LastChangedAt
+  lock dependent by _LeaveRequest
+  authorization dependent by _LeaveRequest
+{
+  update;
+  delete;
+
+  field ( readonly, numbering : managed ) LogUuid;
+  field ( readonly ) RequestUuid;
+
+  association _LeaveRequest;
+
+  mapping for zleave__log
+  {
+    LogUuid       = log_uuid;
+    RequestUuid   = request_uuid;
+    Action        = action;
+    ActionBy      = action_by;
+    CommentLog       = comment_log;
+    LastChangedAt = last_changed_at;
+  }
+}
+
+define behavior for ZI_LEAVEATTACHMENT alias Attachment
+  persistent table zleave_atch
+  draft table zleave_atch_d
+  etag master LastChangedAt
+  lock dependent by _LeaveRequest
+  authorization dependent by _LeaveRequest
+{
+  update;
+  delete;
+
+  field ( readonly, numbering : managed ) AttachUuid;
+  field ( readonly ) RequestUuid;
+
+  association _LeaveRequest;
+
+  mapping for zleave_atch
+  {
+    AttachUuid    = attach_uuid;
+    RequestUuid   = request_uuid;
+    FileName      = file_name;
+    MimeType      = mime_type;
+    FileSize      = file_size;
+    UploadedBy    = uploaded_by;
+    UploadedAt    = uploaded_at;
+    LastChangedAt = last_changed_at;
+  }
+}

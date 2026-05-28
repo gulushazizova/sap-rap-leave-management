@@ -1,0 +1,116 @@
+@Metadata.layer: #CORE
+
+annotate view ZC_LEAVEREQUEST with
+{
+  @UI.facet: [
+    {
+      id:            'GeneralInfo',
+      type:          #COLLECTION,
+      label:         'General Information',
+      position:      10
+    },
+    {
+      id:            'BasicData',
+      parentId:      'GeneralInfo',
+      type:          #IDENTIFICATION_REFERENCE,
+      label:         'Basic Data',
+      position:      10
+    },
+    {
+      id:            'Dates',
+      parentId:      'GeneralInfo',
+      type:          #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Dates',
+      label:         'Date Information',
+      position:      20
+    },
+    {
+      id:            'ApprovalLog',
+      type:          #LINEITEM_REFERENCE,
+      targetElement: '_ApprovalLog',
+      label:         'Approval History',
+      position:      20
+    },
+    {
+      id:            'Attachments',
+      type:          #LINEITEM_REFERENCE,
+      targetElement: '_Attachment',
+      label:         'Attachments',
+      position:      30
+    }
+  ]
+
+  @UI.lineItem: [
+    { position: 10, importance: #HIGH },
+    { type: #FOR_ACTION, dataAction: 'SubmitRequest',  label: 'Submit',  position: 10 },
+    { type: #FOR_ACTION, dataAction: 'ApproveRequest', label: 'Approve', position: 20 },
+    { type: #FOR_ACTION, dataAction: 'RejectRequest',  label: 'Reject',  position: 30 },
+    { type: #FOR_ACTION, dataAction: 'CancelRequest',  label: 'Cancel',  position: 40 }
+  ]
+  @UI.identification: [
+    { position: 10 },
+    { type: #FOR_ACTION, dataAction: 'SubmitRequest',  label: 'Submit'  },
+    { type: #FOR_ACTION, dataAction: 'ApproveRequest', label: 'Approve' },
+    { type: #FOR_ACTION, dataAction: 'RejectRequest',  label: 'Reject'  },
+    { type: #FOR_ACTION, dataAction: 'CancelRequest',  label: 'Cancel'  }
+  ]
+  @EndUserText.label: 'Request ID'
+  RequestUuid;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @UI.identification: [{ position: 20 }]
+  @EndUserText.label: 'Employee ID'
+  EmpId;
+
+  @UI.lineItem: [{ position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 30 }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Leave Type'
+  LeaveType;
+
+  @UI.lineItem: [{ position: 40, importance: #HIGH }]
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'Dates', position: 10 }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Start Date'
+  StartDate;
+
+  @UI.lineItem: [{ position: 50, importance: #MEDIUM }]
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'Dates', position: 20 }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'End Date'
+  EndDate;
+
+  @UI.lineItem: [{ position: 60, importance: #MEDIUM }]
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'Dates', position: 30 }]
+  @EndUserText.label: 'Total Days'
+  TotalDays;
+
+  @UI.lineItem: [{ position: 70, importance: #HIGH }]
+  @UI.identification: [{ position: 70 }]
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Status'
+  Status;
+
+  @UI.identification: [{ position: 80 }]
+  @EndUserText.label: 'Reason'
+  Reason;
+
+  @UI.identification: [{ position: 90 }]
+  @EndUserText.label: 'Reject Reason'
+  RejectReason;
+
+  @UI.identification: [{ position: 100 }]
+  @EndUserText.label: 'Manager Note'
+  ManagerNote;
+
+  @UI.identification: [{ position: 110 }]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.identification: [{ position: 120 }]
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+}
